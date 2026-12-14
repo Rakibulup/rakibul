@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>রকিবুল | প্রফেশনাল গ্রাফিক্স ও প্যাকেজিং ডিজাইন পোর্টফোলিও</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #131b2e;
+            --bg-card: #1b253b;
+            --accent: #93f585;
+            --accent-hover: #a5fa98;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #24324f;
+            --badge-bg: rgba(147, 245, 133, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Anek Bangla', 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           NAVIGATION & HEADER
+        ========================================= */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 8%;
+            background: rgba(19, 27, 46, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(147, 245, 133, 0.15);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-container img {
+            width: 48px;
+            height: 48px;
+            border-radius: 0px;
+            object-fit: cover;
+            border: 0px solid rgba(147, 245, 133, 0.3);
+        }
+
+        .logo-text h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .logo-text h2 span {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .logo-text p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .nav-right-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Menu Button (Top Right Icon) */
+        .menu-btn {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-size: 20px;
+            color: #ffffff;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(147, 245, 133, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            color: #080c14;
+            background: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(147, 245, 133, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .lang-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--accent);
+            padding: 6px 14px;
+            border-radius: 6px;
+            color: var(--accent);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: 0.3s;
+            line-height: 1;
+        }
+
+        .lang-btn:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        /* =========================================
+           SIDEBAR DRAWER MENU (RIGHT SLIDE)
+        ========================================= */
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .side-menu-drawer {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 290px;
+            height: 100vh;
+            background: rgba(13, 19, 30, 0.98);
+            border-left: 1px solid rgba(147, 245, 133, 0.2);
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .side-menu-drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 25px;
+        }
+
+        .drawer-header span {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .close-drawer-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-drawer-btn:hover {
+            color: var(--accent);
+        }
+
+        .side-menu-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .side-menu-links li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 500;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .side-menu-links li a:hover {
+            background: rgba(147, 245, 133, 0.08);
+            border-color: rgba(147, 245, 133, 0.3);
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        /* =========================================
+           HERO SECTION
+        ========================================= */
+        .hero {
+            padding: 90px 8% 70px 8%;
+            text-align: center;
+            background: radial-gradient(circle at top, #1e293b 0%, var(--bg-primary) 70%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            border: 1px solid rgba(147, 245, 133, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card);
+            border-color: var(--accent);
+        }
+
+        /* Section Layout */
+        .section {
+            padding: 70px 8%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 14px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .service-icon {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+            display: block;
+            text-align: center;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .project-img-wrapper {
+            width: 100%;
+            height: 220px;
+            background: var(--bg-card);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover .project-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .placeholder-text {
+            color: #64748b;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .project-content {
+            padding: 22px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .project-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .project-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Work Process */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .process-step {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            color: #000;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px auto;
+            font-size: 1.1rem;
+        }
+
+        .process-step h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .process-step p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* Skills & Tools */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .skill-chip {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            transition: 0.3s;
+        }
+
+        .skill-chip:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* =========================================
+           CONTACT SECTION (PREMIUM GLOW CARD)
+        ========================================= */
+        .contact-section-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 20px;
+            background: radial-gradient(
+                circle at 50% 50%,
+                rgba(147, 245, 133, 0.08) 0%,
+                rgba(147, 245, 133, 0.025) 30%,
+                transparent 70%
+            );
+            overflow: hidden;
+        }
+
+        .contact-section-wrapper::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(147, 245, 133, 0.04);
+            filter: blur(80px);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .contact-card-modern {
+            background: linear-gradient(
+                145deg,
+                rgba(18, 25, 39, 0.98),
+                rgba(13, 19, 30, 0.99)
+            );
+            border: 1px solid rgba(147, 245, 133, 0.22);
+            border-radius: 28px;
+            padding: 50px 35px;
+            max-width: 580px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.02);
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .contact-card-modern::before {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            top: -110px;
+            right: -90px;
+            border-radius: 50%;
+            background: rgba(147, 245, 133, 0.09);
+            filter: blur(50px);
+            pointer-events: none;
+        }
+
+        .contact-card-modern::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            bottom: -100px;
+            left: -80px;
+            border-radius: 50%;
+            background: rgba(147, 245, 133, 0.05);
+            filter: blur(45px);
+            pointer-events: none;
+        }
+
+        .contact-tagline {
+            color: var(--accent);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-heading {
+            font-size: 2.1rem;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 16px;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-heading .highlight {
+            color: var(--accent);
+            text-shadow: 0 0 20px rgba(147, 245, 133, 0.25);
+            position: relative;
+            display: inline-block;
+        }
+
+        .contact-heading .highlight::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -2px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.7;
+        }
+
+        .contact-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 25px;
+        }
+
+        .glow-btn {
+            padding: 13px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .glow-btn-primary {
+            background: var(--accent);
+            color: #071008;
+            border: 2px solid var(--accent);
+            box-shadow: 0 8px 25px rgba(147, 245, 133, 0.2);
+        }
+
+        .glow-btn-primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(147, 245, 133, 0.35);
+        }
+
+        .glow-btn-secondary {
+            background: rgba(147, 245, 133, 0.04);
+            color: #ffffff;
+            border: 2px solid rgba(147, 245, 133, 0.4);
+        }
+
+        .glow-btn-secondary:hover {
+            background: rgba(147, 245, 133, 0.12);
+            color: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .contact-details a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-social-section {
+            padding-top: 20px;
+            border-top: 1px solid rgba(147, 245, 133, 0.12);
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-social-section p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .contact-social-chips {
+            display: inline-flex;
+            justify-content: center;
+			align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .social-chip {
+			display: inline-flex;
+			align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(147, 245, 133, 0.18);
+            border-radius: 50px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .social-chip:hover {
+            background: rgba(147, 245, 133, 0.15);
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 28px;
+            background: #060910;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+
+        #scrollToTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 990;
+            background-color: var(--accent);
+            color: #0b0f19;
+            border: none;
+            outline: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        #scrollToTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #scrollToTopBtn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 12px 5%;
+            }
+
+            .logo-container img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .logo-text h2 {
+                font-size: 1.05rem;
+            }
+
+            .logo-text p {
+                font-size: 0.7rem;
+            }
+
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+
+            .contact-card-modern {
+                padding: 40px 20px;
+                border-radius: 24px;
+            }
+
+            .contact-heading {
+                font-size: 1.65rem;
+            }
+
+            .contact-btn-group {
+                flex-direction: column;
+            }
+
+            .glow-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    
+        /* =========================================
+           UPDATE: Font, icons, mobile & tablet polish
+        ========================================= */
+        html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+        body { line-height: 1.8; -webkit-tap-highlight-color: transparent; text-rendering: optimizeLegibility; }
+        h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; }
+        img { max-width: 100%; height: auto; }
+        .ico { flex-shrink: 0; display: block; }
+        .menu-btn, .close-drawer-btn { display: inline-flex; align-items: center; justify-content: center; }
+        .menu-btn .ico { width: 22px; height: 22px; }
+        .close-drawer-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); }
+        .close-drawer-btn .ico { width: 20px; height: 20px; }
+        .side-menu-links li a .nav-ico {
+            width: 38px; height: 38px; padding: 9px; border-radius: 10px;
+            background: rgba(147, 245, 133, 0.10); color: var(--accent);
+            transition: all 0.3s ease;
+        }
+        .side-menu-links li a:hover .nav-ico { background: var(--accent); color: #0b0f19; }
+        #scrollToTopBtn { display: flex; align-items: center; justify-content: center; }
+        #scrollToTopBtn .ico { width: 22px; height: 22px; }
+        .contact-details p { display: inline-flex; align-items: center; gap: 8px; }
+        .contact-details .ico { width: 20px; height: 20px; color: var(--accent); }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+        @media (min-width: 769px) and (max-width: 1100px) {
+            .services-grid, .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .side-menu-drawer {
+                width: min(86vw, 330px); right: -100%; height: 100vh; height: 100dvh;
+                padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+                overflow-y: auto;
+            }
+            .side-menu-links li a { padding: 12px; font-size: 1.05rem; }
+            .menu-btn { width: 44px; height: 44px; }
+            .lang-btn { min-height: 44px; padding: 0 14px; }
+            .nav-right-controls { gap: 10px; }
+            .hero { padding: 52px 6% 44px; }
+            .hero p { font-size: 1rem; }
+            .section { padding: 48px 6%; }
+            .services-grid, .portfolio-grid, .process-grid { grid-template-columns: 1fr; gap: 16px; }
+            .btn-group { flex-direction: column; gap: 12px; }
+            .btn-group .btn { width: 100%; text-align: center; padding: 15px 20px; }
+            .skills-grid { gap: 10px; }
+            .skill-chip { font-size: 0.9rem; padding: 9px 14px; }
+            .contact-social-chips { flex-wrap: wrap; justify-content: center; }
+            #scrollToTopBtn { bottom: calc(20px + env(safe-area-inset-bottom)); right: 16px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+        }
+    
+        /* =========================================
+           UPDATE 2: Alpona border, buttons, contact
+        ========================================= */
+        .btn { justify-content: center; text-align: center; }
+
+        /* Alpona (floral) borders */
+        .alpona-top {
+            position: absolute; left: 0; right: 0; top: 100%;
+            height: 60px; pointer-events: none; z-index: -1;
+            background: url('alpona.webp') repeat-x center top / auto 100%;
+            transform: scaleY(-1); opacity: 0.5; transition: opacity 0.3s ease;
+        }
+        nav.scrolled .alpona-top { opacity: 0; }
+        .alpona-foot {
+            height: 84px; pointer-events: none; margin-bottom: -1px;
+            background: url('alpona.webp') repeat-x center bottom / auto 100%;
+            opacity: 0.7;
+        }
+
+        /* Services: 3 cards per row on desktop */
+        @media (min-width: 1101px) {
+            .services-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* Contact section */
+        .contact-tagline { font-size: 1.1rem; letter-spacing: 1.5px; font-weight: 700; margin-bottom: 18px; }
+        .contact-btn-group { flex-wrap: nowrap; gap: 8px; margin-bottom: 20px; }
+        .glow-btn { padding: 9px 16px; font-size: 0.85rem; gap: 7px; white-space: nowrap; }
+        .glow-btn .btn-ico { width: 17px; height: 17px; }
+        .lbl-short { display: none; }
+        .contact-details { align-items: center; text-align: center; margin-bottom: 20px; }
+        .contact-details p { justify-content: center; text-align: center; }
+        .social-chip { padding: 5px 12px; font-size: 0.78rem; gap: 6px; }
+        .social-chip img { width: 14px; height: 14px; object-fit: contain; }
+
+        @media (max-width: 768px) {
+            .alpona-top { height: 54px; }
+            .alpona-foot { height: 70px; }
+            .contact-tagline { font-size: 1.05rem; }
+            .contact-btn-group { flex-direction: row; flex-wrap: nowrap; gap: 6px; }
+            .glow-btn { width: auto; flex: 1 1 0; min-width: 0; padding: 10px 6px; font-size: 0.8rem; gap: 5px; justify-content: center; }
+            .glow-btn .btn-ico { width: 16px; height: 16px; }
+            .lbl-full { display: none; }
+            .lbl-short { display: inline; }
+            .contact-social-chips { flex-wrap: nowrap; gap: 7px; }
+            .social-chip { padding: 5px 10px; font-size: 0.74rem; }
+        }
+    
+        /* UPDATE 3: social SVG icons + roomier contact buttons */
+        .social-chip .btn-ico { width: 15px; height: 15px; color: var(--accent); }
+        @media (max-width: 768px) {
+            .contact-btn-group { gap: 6px; }
+            .glow-btn { flex: 1 1 auto; padding: 11px 12px; font-size: 0.8rem; gap: 6px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav>
+        <a href="#" class="logo-container">
+            <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+            <div class="logo-text">
+                <h2>রকিবুল <span>@rh54025</span></h2>
+                <h2>ডিজাইন পোর্টফোলিও</h2>
+            </div>
+        </a>
+
+        <!-- Right Side Controls (Language & Menu Button) -->
+        <div class="nav-right-controls">
+            <a href="en.html" class="lang-btn">English</a>
+            <button class="menu-btn" id="menuToggleBtn" title="মেনু খুলুন" aria-label="মেনু খুলুন"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg></button>
+        </div>
+        <div class="alpona-top" aria-hidden="true"></div>
+    </nav>
+
+    <!-- Overlay & Side Menu Drawer -->
+    <div class="nav-overlay" id="navOverlay"></div>
+    <aside class="side-menu-drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <span>নেভিগেশন মেনু</span>
+            <button class="close-drawer-btn" id="closeDrawerBtn" aria-label="মেনু বন্ধ করুন"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+        <ul class="side-menu-links">
+            <li><a href="#services" class="drawer-link"><svg class="ico nav-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/></svg><span>সার্ভিসসমূহ</span></a></li>
+            <li><a href="#portfolio" class="drawer-link"><svg class="ico nav-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><span>কাজের নমুনা</span></a></li>
+            <li><a href="#process" class="drawer-link"><svg class="ico nav-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg><span>কাজের ধাপ</span></a></li>
+            <li><a href="#skills" class="drawer-link"><svg class="ico nav-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg><span>দক্ষতা</span></a></li>
+            <li><a href="#contact" class="drawer-link"><svg class="ico nav-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>যোগাযোগ</span></a></li>
+        </ul>
+    </aside>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">প্রিমিয়াম প্রিন্ট ও ব্র্যান্ডিং সলিউশন</div>
+        <h1>আপনার পণ্যের বিক্রি বাড়াতে আকর্ষণীয় <span>প্যাকেজিং ও গ্রাফিক্স ডিজাইন</span></h1>
+        <p>প্যাকেজিং বক্স, প্রোডাক্ট লেবেল, বিজনেস কার্ড, পোশাকের ক্যাটালগ ও ব্র্যান্ড আইডেন্টিটির প্রফেশনাল এবং প্রিন্ট-রেডি ডিজাইন সার্ভিস।</p>
+        <div class="btn-group">
+            <a href="#portfolio" class="btn btn-primary">ডিজাইন পোর্টফোলিও দেখুন</a>
+            <a href="#contact" class="btn btn-secondary">প্রজেক্ট নিয়ে আলোচনা করুন</a>
+        </div>
+    </section>
+
+    <!-- Specialized Services -->
+    <section class="section" id="services">
+        <div class="section-header">
+            <h2>আমার বিশেষ সার্ভিসসমূহ</h2>
+            <p>আপনার পণ্যের গ্রহণযোগ্যতা বাড়াতে আন্তর্জাতিক মানের আকর্ষণীয় ডিজাইন সমাধান</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <img src="icons-product.png" alt="পণ্য প্যাকেজিং আইকন" width="58">
+                </div>
+                <h3>প্রোডাক্ট প্যাকেজিং ডিজাইন</h3>
+                <p>বক্স প্যাকেজিং, পাউচ, ফুড প্যাকেট, কসমেটিকস বক্স এবং ডাই-লাইন (Dieline) অনুযায়ী নিখুঁত কাটিং সাইজ ডিজাইন।</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <img src="icons-label.png" alt="লেবেল ও স্টিকার আইকন" width="58">
+                </div>
+                <h3>লেবেল ও স্টিকার ডিজাইন</h3>
+                <p>বোতল, জার, ক্যান এবং বিভিন্ন পণ্যের জন্য প্রিমিয়াম স্টিকার ও ইনফরমেশন লেবেল ডিজাইন।</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <img src="icons-business.png" alt="স্টেশনারি আইকন" width="58">
+                </div>
+                <h3>বিজনেস কার্ড ও স্টেশনারি</h3>
+                <p>আধুনিক লাক্সারি ও মিনিমাল বিজনেস কার্ড, লেটারহেড, ইনভয়েস এবং কর্পোরেট স্টেশনারি সেট।</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <img src="icons-catalog.png" alt="ক্যাটালগ আইকন" width="58">
+                </div>
+                <h3>পোশাক ও থ্রি-পিস ক্যাটালগ</h3>
+                <p>বুটিক, থ্রি-পিস ও পোশাক ব্র্যান্ডের জন্য লেয়ারযুক্ত ক্যাটালগ ডিজাইন, প্যাটার্ন প্রেজেন্টেশন ও ফটোশপ মকআপ।</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <img src="icons-logo.png" alt="ব্র্যান্ড আইডেন্টিটি আইকন" width="58">
+                </div>
+                <h3>লোগো ও ব্র্যান্ড আইডেন্টিটি</h3>
+                <p>ব্র্যান্ডের জন্য আকর্ষণীয় লোগো, কালার প্যালেট, ব্র্যান্ড গাইডলাইন এবং পূর্ণাঙ্গ ভিজ্যুয়াল আইডেন্টিটি।</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <img src="icons-paint.png" alt="সোশ্যাল মিডিয়া ব্যানার আইকন" width="58">
+                </div>
+                <h3>সোশ্যাল মিডিয়া ও প্রমোশনাল ব্যানার</h3>
+                <p>ফেসবুক ও ইনস্টাগ্রাম ব্যানার, প্রোডাক্ট প্রমোশন পোস্টার, ফ্লায়ার এবং লিফলেট ডিজাইন।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / Works Section -->
+    <section class="section" id="portfolio" style="background:#0e1424;">
+        <div class="section-header">
+            <h2>সাম্প্রতিক কাজের নমুনা</h2>
+            <p>বাস্তব পণ্যের জন্য তৈরি করা কিছু প্যাকেজিং ও গ্রাফিক্স ডিজাইন মকআপ</p>
+        </div>
+        <div class="portfolio-grid">
+            
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="packaging1.jpeg" alt="প্যাকেজিং বক্স ডিজাইন" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ packaging1.jpeg ]<br>প্রোডাক্ট বক্স মকআপ</span>'">
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">প্যাকেজিং ডিজাইন</span>
+                    <h3>লাক্সারি প্রোডাক্ট বক্স ডিজাইন</h3>
+                    <p>কসমেটিকস পণ্যের জন্য গোল্ড ফয়েল ও প্রিমিয়াম ডাই-লাইনযুক্ত বক্স প্যাকেজিং।</p>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="label1.jpg" alt="লেবেল ডিজাইন" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ label1.jpg ]<br>বোতল লেবেল মকআপ</span>'">
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">লেবেল ডিজাইন</span>
+                    <h3>অর্গানিক জুস ও বোতল লেবেল</h3>
+                    <p>নিউট্রিশন চার্ট ও বারকোডসহ ওয়াটারপ্রুফ স্টিকার লেবেল ও প্রিন্ট-রেডি ফাইল।</p>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="card1.jpg" alt="বিজনেস কার্ড" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ card1.jpg ]<br>লাক্সারি বিজনেস কার্ড মকআপ</span>'">
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">বিজনেস কার্ড</span>
+                    <h3>মিনিমালিস্ট এক্সিকিউটিভ কার্ড</h3>
+                    <p>ম্যাট ফিনিশ এবং স্পট ইউভি (Spot UV) ইফেক্টযুক্ত আধুনিক বিজনেস ও ভিজিটিং কার্ড।</p>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="catalog1.jpg" alt="ক্যাটালগ ডিজাইন" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ catalog1.jpg ]<br>থ্রি-পিস ক্যাটালগ মকআপ</span>'">
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">পোশাক ও ক্যাটালগ</span>
+                    <h3>ফ্যাশন ও থ্রি-পিস ক্যাটালগ লেআউট</h3>
+                    <p>ফটোশপ সেপারেবল লেয়ারসহ কাপড়ের প্যাটার্ন এবং ক্যাটালগ বুকলেট ডিজাইন।</p>
+                </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="pouch1.jpg" alt="পাউচ প্যাকেট" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ pouch1.jpg ]<br>স্ট্যান্ড-আপ পাউচ মকআপ</span>'">
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">ফুড প্যাকেজিং</span>
+                    <h3>ফুড প্যাকেজিং স্ট্যান্ড-আপ পাউচ</h3>
+                    <p>ড্রাই ফ্রুটস ও মসলার জন্য ম্যাট প্লাস্টিক পাউচের আকর্ষণীয় ভিজ্যুয়াল আর্টওয়ার্ক।</p>
+                </div>
+            </div>
+
+            <!-- Project 6 -->
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="branding1.jpg" alt="ব্র্যান্ডিং কিট" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ branding1.jpg ]<br>ফুল ব্র্যান্ডিং মকআপ</span>'">
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">ব্র্যান্ড আইডেন্টিটি</span>
+                    <h3>কমপ্লিট ব্র্যান্ড স্টেশনারি সেট</h3>
+                    <p>শপিং ব্যাগ, স্টিকার, ট্যাগ, মানি রিসিট এবং কর্পোরেট প্রেজেন্টেশন ম্যাটেরিয়াল।</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Work Process -->
+    <section class="section" id="process">
+        <div class="section-header">
+            <h2>কাজের ধাপ ও ডেলিভারি</h2>
+            <p>একটি আইডিয়া থেকে যেভাবে চূড়ান্ত প্রিন্ট-রেডি ফাইল তৈরি হয়</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-number">১</div>
+                <h4>ব্রিফ ও রিসার্চ</h4>
+                <p>পণ্যের ধরন, টার্গেট কাস্টমার এবং সাইজ/ডাই-লাইন সংগ্রহ করা।</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">২</div>
+                <h4>ডিজাইন কনসেপ্ট</h4>
+                <p>আকর্ষণীয় লেআউট, কালার প্যালেট এবং থ্রিডি (3D) মকআপ তৈরি ও উপস্থাপন।</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">৩</div>
+                <h4>রিভিশন ও ফাইনাল</h4>
+                <p>আপনার ফিডব্যাক অনুযায়ী নিখুঁত ফিনিশিং এবং যেকোনো পরিবর্তন সম্পন্ন করা।</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">৪</div>
+                <h4>প্রিন্ট-রেডি ডেলিভারি</h4>
+                <p>CMYK কালার মোড, Dieline, AI, PSD, PDF এবং ভেক্টর ফাইলে চূড়ান্ত ডেলিভারি।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools & Skills -->
+    <section class="section" id="skills" style="background: #0e1424;">
+        <div class="section-header">
+            <h2>সফটওয়্যার ও টেকনিক্যাল দক্ষতা</h2>
+            <p>প্রিন্টিং প্রেস এবং ডিজিটাল মিডিয়ার জন্য প্রয়োজনীয় সকল প্রযুক্তিগত দক্ষতা</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-chip">Adobe Photoshop</div>
+            <div class="skill-chip">Adobe Illustrator</div>
+            <div class="skill-chip">প্যাকেজিং ডাই-লাইন তৈরি (Dieline Making)</div>
+            <div class="skill-chip">থ্রিডি প্রোডাক্ট মকআপ (3D Mockups)</div>
+            <div class="skill-chip">CMYK ও স্পট কালার সেপারেশন</div>
+            <div class="skill-chip">প্রিন্ট-রেডি PDF ও ভেক্টর আর্ট</div>
+            <div class="skill-chip">বাংলা ও ইংরেজি টাইপোগ্রাফি</div>
+            <div class="skill-chip">লেয়ারড ফটোশপ ক্যাটালগ ডিজাইন</div>
+        </div>
+    </section>
+
+    <!-- Contact Section (Modern Glow Style) -->
+    <section id="contact" class="contact-section-wrapper">
+        <div class="contact-card-modern">
+            <p class="contact-tagline">প্রজেক্ট শুরু করুন</p>
+
+            <h2 class="contact-heading">
+                আপনার পণ্যের জন্য প্রয়োজন 
+                <span class="highlight">আকর্ষণীয় প্যাকেজিং?</span>
+            </h2>
+
+            <p class="contact-desc">
+                আপনার প্রজেক্টের আইডিয়া জানান। আকর্ষণীয়, প্রিমিয়াম এবং নিখুঁত প্রিন্ট-রেডি ডিজাইনে আপনার পণ্যকে করে তুলুন সবার চেয়ে আলাদা।
+            </p>
+
+            <!-- Direct Action Buttons -->
+            <div class="contact-btn-group">
+                <a href="https://wa.me/8801903771094" target="_blank" class="glow-btn glow-btn-primary">
+                 <svg class="ico btn-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg><span class="lbl-full">WhatsApp Message</span><span class="lbl-short">WhatsApp</span></a>
+                <a href="mailto:rakibul.official@yahoo.com" class="glow-btn glow-btn-secondary">
+                  <svg class="ico btn-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="lbl-full">Email Me &rarr;</span><span class="lbl-short">Email</span></a>
+                <a href="tel:+8809652041212" class="glow-btn glow-btn-secondary">
+                  <svg class="ico btn-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="lbl-full">Call Now</span><span class="lbl-short">Call</span></a>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="contact-details">
+                <p><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <strong>রূপগঞ্জ-১৪৬২, নারায়ণগঞ্জ, ঢাকা</strong></p>
+            </div>
+
+            <!-- Marketplace & Social Links -->
+            <div class="contact-social-section">
+                <p>মার্কেটপ্লেস ও সোশ্যাল মিডিয়া প্রোফাইল</p>
+                <div class="contact-social-chips">
+                    <a href="https://www.fiverr.com/rh54025" target="_blank" rel="noopener" class="social-chip">
+                      <svg class="ico btn-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Fiverr
+                    </a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener" class="social-chip">
+                      <svg class="ico btn-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg> Facebook
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-chip">
+                      <svg class="ico btn-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="alpona-foot" aria-hidden="true"></div>
+    <footer>
+        <p>© ২০২৬ রকিবুল (@rh54025) | সর্বস্বত্ব সংরক্ষিত</p>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTopBtn" title="উপরে যান" aria-label="উপরে স্ক্রোল করুন"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+
+    <!-- JavaScript For Menu Drawer & Scroll Button -->
+    <script>
+        const menuToggleBtn = document.getElementById('menuToggleBtn');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+        const sideDrawer = document.getElementById('sideDrawer');
+        const navOverlay = document.getElementById('navOverlay');
+        const drawerLinks = document.querySelectorAll('.drawer-link');
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+        // ওপেন ও ক্লোজ ফাংশন
+        function openDrawer() {
+            sideDrawer.classList.add('open');
+            navOverlay.classList.add('active');
+        }
+
+        function closeDrawer() {
+            sideDrawer.classList.remove('open');
+            navOverlay.classList.remove('active');
+        }
+
+        menuToggleBtn.addEventListener('click', openDrawer);
+        closeDrawerBtn.addEventListener('click', closeDrawer);
+        navOverlay.addEventListener('click', closeDrawer);
+
+        // মেনু আইটেমে ক্লিক করলে স্বয়ংক্রিয়ভাবে বন্ধ হবে
+        drawerLinks.forEach(link => {
+            link.addEventListener('click', closeDrawer);
+        });
+
+        // স্ক্রোল টু টপ বাটন লজিক
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+    <script>
+        (function () {
+            var nav = document.querySelector('nav');
+            function t() { nav.classList.toggle('scrolled', window.scrollY > 40); }
+            window.addEventListener('scroll', t, { passive: true }); t();
+        })();
+    </script>
+</body>
+</html>
