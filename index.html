@@ -978,6 +978,53 @@
         @media (max-width: 768px) {
             .lang-btn { width: 44px; height: 44px; min-height: 44px; padding: 0; }
         }
+    
+        /* UPDATE 5: Lightbox for work samples */
+        .project-img-wrapper { cursor: zoom-in; }
+        .project-card:hover .project-img-wrapper img { transform: scale(1.05); }
+        .project-img-wrapper:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+        .zoom-hint {
+            position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center; border-radius: 50%;
+            background: rgba(11, 15, 25, 0.72); color: var(--accent);
+            border: 1px solid rgba(147, 245, 133, 0.35); pointer-events: none;
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+        }
+        .lb {
+            position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center;
+            background: rgba(5, 8, 14, 0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s;
+        }
+        .lb.open { opacity: 1; visibility: visible; }
+        .lb-fig { margin: 0; width: 100%; max-width: 1100px; padding: 64px 16px 20px; text-align: center; }
+        .lb-img {
+            display: block; margin: 0 auto; max-width: 100%; max-height: 66vh; max-height: 66dvh;
+            object-fit: contain; border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            transition: opacity 0.2s ease;
+        }
+        .lb-img.swap { opacity: 0; }
+        .lb-cap { margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .lb-tag { font-size: 0.75rem; font-weight: 600; color: var(--accent); background: var(--badge-bg); padding: 3px 12px; border-radius: 20px; }
+        .lb-title { font-size: 1.1rem; color: var(--text-main); }
+        .lb-desc { font-size: 0.9rem; color: var(--text-muted); max-width: 640px; line-height: 1.6; }
+        .lb-count { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 1px; }
+        .lb-btn {
+            position: absolute; width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255, 255, 255, 0.06); color: #fff; border: 1px solid rgba(147, 245, 133, 0.3);
+            transition: all 0.25s ease;
+        }
+        .lb-btn:hover, .lb-btn:focus-visible { background: var(--accent); color: #0b0f19; border-color: var(--accent); }
+        .lb-close { top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; }
+        .lb-prev { left: 14px; top: 38%; }
+        .lb-next { right: 14px; top: 38%; }
+        @media (max-width: 768px) {
+            .lb-fig { padding: 70px 12px 16px; }
+            .lb-btn { width: 42px; height: 42px; }
+            .lb-prev, .lb-next { top: auto; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+            .lb-prev { left: 16px; } .lb-next { right: 16px; }
+            .lb-cap { padding-bottom: 54px; }
+        }
     </style>
 </head>
 <body>
@@ -1095,7 +1142,7 @@
             <!-- Project 1 -->
             <div class="project-card">
                 <div class="project-img-wrapper">
-                    <img src="packaging1.jpeg" alt="Packaging Box Design" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ packaging1.jpeg ]<br>Product Box Mockup</span>'">
+                    <img src="packaging1.jpeg" loading="lazy" decoding="async" alt="Packaging Box Design" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ packaging1.jpeg ]<br>Product Box Mockup</span>'">
                 </div>
                 <div class="project-content">
                     <span class="project-tag">Packaging Design</span>
@@ -1107,7 +1154,7 @@
             <!-- Project 2 -->
             <div class="project-card">
                 <div class="project-img-wrapper">
-                    <img src="label1.jpg" alt="Label Design" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ label1.jpg ]<br>Bottle Label Mockup</span>'">
+                    <img src="label1.jpg" loading="lazy" decoding="async" alt="Label Design" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ label1.jpg ]<br>Bottle Label Mockup</span>'">
                 </div>
                 <div class="project-content">
                     <span class="project-tag">Label Design</span>
@@ -1119,7 +1166,7 @@
             <!-- Project 3 -->
             <div class="project-card">
                 <div class="project-img-wrapper">
-                    <img src="card1.jpg" alt="Business Card" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ card1.jpg ]<br>Luxury Business Card Mockup</span>'">
+                    <img src="card1.jpg" loading="lazy" decoding="async" alt="Business Card" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ card1.jpg ]<br>Luxury Business Card Mockup</span>'">
                 </div>
                 <div class="project-content">
                     <span class="project-tag">Business Card</span>
@@ -1131,7 +1178,7 @@
             <!-- Project 4 -->
             <div class="project-card">
                 <div class="project-img-wrapper">
-                    <img src="catalog1.jpg" alt="Catalog Design" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ catalog1.jpg ]<br>Catalog Mockup</span>'">
+                    <img src="catalog1.jpg" loading="lazy" decoding="async" alt="Catalog Design" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ catalog1.jpg ]<br>Catalog Mockup</span>'">
                 </div>
                 <div class="project-content">
                     <span class="project-tag">Apparel & Catalog</span>
@@ -1143,7 +1190,7 @@
             <!-- Project 5 -->
             <div class="project-card">
                 <div class="project-img-wrapper">
-                    <img src="pouch1.jpg" alt="Pouch Packaging" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ pouch1.jpg ]<br>Stand-Up Pouch Mockup</span>'">
+                    <img src="pouch1.jpg" loading="lazy" decoding="async" alt="Pouch Packaging" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ pouch1.jpg ]<br>Stand-Up Pouch Mockup</span>'">
                 </div>
                 <div class="project-content">
                     <span class="project-tag">Food Packaging</span>
@@ -1155,7 +1202,7 @@
             <!-- Project 6 -->
             <div class="project-card">
                 <div class="project-img-wrapper">
-                    <img src="branding1.jpg" alt="Branding Kit" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ branding1.jpg ]<br>Full Branding Mockup</span>'">
+                    <img src="branding1.jpg" loading="lazy" decoding="async" alt="Branding Kit" onerror="this.src=''; this.alt=''; this.parentElement.innerHTML='<span class=\'placeholder-text\'>[ branding1.jpg ]<br>Full Branding Mockup</span>'">
                 </div>
                 <div class="project-content">
                     <span class="project-tag">Brand Identity</span>
@@ -1251,10 +1298,10 @@
                     <a href="https://www.fiverr.com/rh54025" target="_blank" rel="noopener" class="social-chip">
                       <svg class="ico btn-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Fiverr
                     </a>
-                    <a href="https://facebook.com" target="_blank" rel="noopener" class="social-chip">
+                    <a href="https://www.facebook.com/rakibulmunshi96" target="_blank" rel="noopener" class="social-chip">
                       <svg class="ico btn-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg> Facebook
                     </a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-chip">
+                    <a href="https://bd.linkedin.com/in/rakibulmiah" target="_blank" rel="noopener" class="social-chip">
                       <svg class="ico btn-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn
                     </a>
                 </div>
@@ -1270,6 +1317,17 @@
 
     <!-- Scroll to Top Button -->
     <button id="scrollToTopBtn" title="Scroll to top" aria-label="Scroll to top"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+
+    <!-- Lightbox -->
+    <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Work sample preview">
+        <button class="lb-btn lb-close" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        <button class="lb-btn lb-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="lb-btn lb-next" aria-label="Next image"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <figure class="lb-fig">
+            <img class="lb-img" src="" alt="">
+            <figcaption class="lb-cap"><span class="lb-tag"></span><strong class="lb-title"></strong><span class="lb-desc"></span><span class="lb-count"></span></figcaption>
+        </figure>
+    </div>
 
     <!-- JavaScript For Menu Drawer & Scroll Button -->
     <script>
@@ -1330,6 +1388,78 @@
             if (!b || !d) return;
             function sync() { var o = d.classList.contains('open'); b.classList.toggle('is-open', o); b.setAttribute('aria-expanded', o); }
             new MutationObserver(sync).observe(d, { attributes: true, attributeFilter: ['class'] }); sync();
+        })();
+    </script>
+    <script>
+        (function () {
+            var lb = document.getElementById('lightbox');
+            if (!lb) return;
+            var img = lb.querySelector('.lb-img'), tag = lb.querySelector('.lb-tag'), ttl = lb.querySelector('.lb-title'),
+                dsc = lb.querySelector('.lb-desc'), cnt = lb.querySelector('.lb-count');
+            var items = [], idx = 0, opener = null, tx = null;
+            var HINT = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>';
+
+            document.querySelectorAll('.project-img-wrapper').forEach(function (w) {
+                if (!w.querySelector('img')) return;
+                var h = document.createElement('span'); h.className = 'zoom-hint'; h.innerHTML = HINT; w.appendChild(h);
+                w.setAttribute('role', 'button'); w.setAttribute('tabindex', '0');
+                w.setAttribute('aria-label', 'View larger image');
+            });
+
+            function collect() {
+                items = [];
+                document.querySelectorAll('.project-card').forEach(function (c) {
+                    var i = c.querySelector('.project-img-wrapper img'); if (!i) return;
+                    var q = function (s) { var e = c.querySelector(s); return e ? e.textContent.trim() : ''; };
+                    items.push({ el: c.querySelector('.project-img-wrapper'), src: i.currentSrc || i.src, alt: i.alt, tag: q('.project-tag'), title: q('h3'), desc: q('.project-content p') });
+                });
+            }
+            function show(n, animate) {
+                idx = (n + items.length) % items.length;
+                var it = items[idx];
+                function apply() {
+                    img.src = it.src; img.alt = it.alt || it.title;
+                    tag.textContent = it.tag; ttl.textContent = it.title; dsc.textContent = it.desc;
+                    cnt.textContent = (idx + 1) + ' / ' + items.length;
+                    img.classList.remove('swap');
+                }
+                if (animate) { img.classList.add('swap'); setTimeout(apply, 160); } else apply();
+                [1, -1].forEach(function (d) { var p = new Image(); p.src = items[(idx + d + items.length) % items.length].src; });
+            }
+            function open(w) {
+                collect(); if (!items.length) return;
+                var n = items.findIndex(function (x) { return x.el === w; }); if (n < 0) n = 0;
+                opener = w; show(n, false);
+                lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                lb.querySelector('.lb-close').focus();
+            }
+            function close() {
+                lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                if (opener) opener.focus({ preventScroll: true });
+            }
+            document.addEventListener('click', function (e) {
+                var w = e.target.closest && e.target.closest('.project-img-wrapper');
+                if (w && w.querySelector('img')) open(w);
+            });
+            document.addEventListener('keydown', function (e) {
+                var w = e.target.closest && e.target.closest('.project-img-wrapper');
+                if (w && (e.key === 'Enter' || e.key === ' ') && !lb.classList.contains('open')) { e.preventDefault(); open(w); return; }
+                if (!lb.classList.contains('open')) return;
+                if (e.key === 'Escape') close();
+                else if (e.key === 'ArrowRight') show(idx + 1, true);
+                else if (e.key === 'ArrowLeft') show(idx - 1, true);
+            });
+            lb.querySelector('.lb-close').addEventListener('click', close);
+            lb.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1, true); });
+            lb.querySelector('.lb-next').addEventListener('click', function () { show(idx + 1, true); });
+            lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-fig')) close(); });
+            lb.addEventListener('touchstart', function (e) { tx = e.changedTouches[0].clientX; }, { passive: true });
+            lb.addEventListener('touchend', function (e) {
+                if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
+                if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1), true);
+            }, { passive: true });
         })();
     </script>
 </body>
