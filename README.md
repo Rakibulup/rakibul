@@ -6,21 +6,9 @@ Static site, no build step.
 - `bn.html` : Bangla version (opened with the round "বাংলা" button)
 - `alpona.webp` : floral border used in header and footer
 
-## Images to add (same folder as index.html)
+## Images
 
-- `branding1.jpg`
-- `card1.jpg`
-- `catalog1.jpg`
-- `icons-business.png`
-- `icons-catalog.png`
-- `icons-label.png`
-- `icons-logo.png`
-- `icons-paint.png`
-- `icons-product.png`
-- `label1.jpg`
-- `logo.png`
-- `packaging1.jpeg`
-- `pouch1.jpg`
+All images (logo, service icons, work samples) live in this same folder.
 
 ## Deploy: GitHub + Cloudflare Pages
 
