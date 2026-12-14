@@ -2,8 +2,8 @@
 
 Static site, no build step.
 
-- `index.html` : Bangla version (home page)
-- `en.html` : English version
+- `index.html` : English version (home page)
+- `bn.html` : Bangla version (opened with the round "বাংলা" button)
 - `alpona.webp` : floral border used in header and footer
 
 ## Images to add (same folder as index.html)
