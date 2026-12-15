@@ -1170,6 +1170,55 @@
         .rv-text.rv-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .rv-toggle { align-self: flex-start; margin: -4px 0 14px; padding: 0; background: none; border: 0; cursor: pointer; font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
         .rv-toggle:hover { opacity: 0.8; }
+    
+        /* UPDATE 13: local client cards (WhatsApp / Telegram / Messenger) */
+        .rv-wa { background: linear-gradient(145deg, #0f3a33 0%, #11222f 55%, #0f1a2b 100%); border-color: rgba(37, 211, 150, 0.35); }
+        .rv-wa::after { background: radial-gradient(circle, rgba(37, 211, 150, 0.26), transparent 70%); }
+        .rv-tg { background: linear-gradient(145deg, #3a2a12 0%, #1d1a2e 55%, #0f1a2b 100%); border-color: rgba(245, 190, 90, 0.35); }
+        .rv-tg::after { background: radial-gradient(circle, rgba(245, 190, 90, 0.26), transparent 70%); }
+        .rv-ms { background: linear-gradient(145deg, #12295a 0%, #1a1f3a 55%, #0f1a2b 100%); border-color: rgba(70, 150, 255, 0.4); }
+        .rv-ms::after { background: radial-gradient(circle, rgba(70, 150, 255, 0.3), transparent 70%); }
+        /* UPDATE 14: compact flat review cards, uniform grid, one-line name/country */
+        .reviews-track { grid-template-columns: repeat(3, 1fr); align-items: start; gap: 14px; }
+        .reviews-track > .rv-card { grid-column: auto; padding: 14px 16px 12px; border-radius: 12px; }
+        .rv-card .rv-q { width: 18px; height: 18px; top: 12px; right: 12px; }
+        .rv-card .rv-stars svg { width: 13px; height: 13px; }
+        .rv-text { margin: 8px 0 8px; font-size: 0.92rem; line-height: 1.6; min-height: 3.2em; }
+        .rv-text.rv-clamp { -webkit-line-clamp: 2; }
+        .rv-toggle { margin: -2px 0 8px; font-size: 0.8rem; }
+        .rv-foot { padding-top: 10px; gap: 10px; min-width: 0; }
+        .rv-foot > div:nth-child(2) { min-width: 0; flex: 1; }
+        .rv-avatar { width: 32px; height: 32px; font-size: 0.85rem; }
+        .rv-avatar.rv-av-sm { font-size: 0.72rem; }
+        .rv-name, .rv-country { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rv-name { font-size: 0.9rem; }
+        .rv-country { font-size: 0.76rem; }
+        .rv-src { flex-shrink: 0; }
+        @media (max-width: 768px) {
+            .reviews-track { display: flex; align-items: flex-start; gap: 10px; }
+            .reviews-track > .rv-card { flex: 0 0 78%; padding: 12px 14px 10px; }
+        }
+        /* UPDATE 15: equal card size, wider track, platform pills */
+        .reviews-track { max-width: 1240px; gap: 16px; }
+        .rv-toggle { height: 20px; line-height: 20px; margin: -2px 0 8px; }
+        .rv-ph { height: 20px; margin: -2px 0 8px; }
+        .rv-toggle[hidden], .rv-ph[hidden] { display: none; }
+        .rv-direct { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin: -12px auto 26px; }
+        .rv-direct-label { font-size: 0.82rem; color: var(--text-muted); }
+        .rv-pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--text-main); background: rgba(255,255,255,.04); border: 1px solid var(--pc); }
+        .rv-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pc); }
+        .rv-pill-tg { --pc: rgba(245, 190, 90, 0.7); }
+        .rv-pill-wa { --pc: rgba(37, 211, 150, 0.7); }
+        .rv-pill-ms { --pc: rgba(70, 150, 255, 0.8); }
+        @media (max-width: 768px) {
+            .reviews-track > .rv-card { flex: 0 0 86%; }
+            .rv-direct { margin-top: -8px; margin-bottom: 20px; }
+        }
+        @media (max-width: 768px) {
+            .rv-direct { gap: 8px 6px; margin-top: -12px; }
+            .rv-direct-label { flex-basis: 100%; text-align: center; }
+            .rv-pill { padding: 4px 10px; font-size: 0.76rem; gap: 6px; }
+        }
     </style>
 </head>
 <body>
@@ -1413,6 +1462,12 @@
         <div class="reviews-summary">
             <span class="rv-badge"><span class="rv-stars"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg></span>Fiverr-এ ৫.০</span>
         </div>
+        <div class="rv-direct">
+            <span class="rv-direct-label">সরাসরি ক্লায়েন্ট</span>
+            <span class="rv-pill rv-pill-tg">Telegram</span>
+            <span class="rv-pill rv-pill-wa">WhatsApp</span>
+            <span class="rv-pill rv-pill-ms">Messenger</span>
+        </div>
         <div class="reviews-track">
             <article class="rv-card rv-fiverr">
                 <svg class="rv-q" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.4 3.5 9.7 3.5 12.6V18h6v-6H6.3c.1-1.6.9-2.8 2.4-3.7L7.2 6zm9.5 0c-2.3 1.4-3.7 3.7-3.7 6.6V18h6v-6h-3.2c.1-1.6.9-2.8 2.4-3.7L16.7 6z"/></svg>
@@ -1444,7 +1499,7 @@
                     <span class="rv-src">Fiverr</span>
                 </div>
             </article>
-            <article class="rv-card rv-local">
+            <article class="rv-card rv-tg">
                 <svg class="rv-q" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.4 3.5 9.7 3.5 12.6V18h6v-6H6.3c.1-1.6.9-2.8 2.4-3.7L7.2 6zm9.5 0c-2.3 1.4-3.7 3.7-3.7 6.6V18h6v-6h-3.2c.1-1.6.9-2.8 2.4-3.7L16.7 6z"/></svg>
                 <div class="rv-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg></div>
                 <p class="rv-text" lang="bn">আপনি আমার যে ছবিগুলোর কাজ করে দিয়েছিলেন ছবি এডিটিং এর সেগুলো খুবই সুন্দর হয়েছে বিশেষ করে আপনি যে ব্যাকগ্রাউন্ড গুলো পরিবর্তন করেছেন এবং কালার কারেকশন এর কাজ খুবই সুন্দর হয়েছিল। ওয়েডিং ফটোগ্রাফি ছবিগুলো খুব সুন্দর অ্যালবাম করে ডিজাইন করে দিয়েছেন অসংখ্য ধন্যবাদ আপনাকে এবং আমার পরবর্তী বড় একটা কাজ আছে সেটার জন্য আমি আপনাকে জানাবো।</p>
@@ -1452,6 +1507,46 @@
                     <div class="rv-avatar rv-av-sm" style="background:#b8862e" aria-hidden="true">MJ</div>
                     <div><div class="rv-name">মার্জিয়া জাহান</div><div class="rv-country">বাংলাদেশ</div></div>
                     <span class="rv-src">Telegram</span>
+                </div>
+            </article>
+            <article class="rv-card rv-tg">
+                <svg class="rv-q" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.4 3.5 9.7 3.5 12.6V18h6v-6H6.3c.1-1.6.9-2.8 2.4-3.7L7.2 6zm9.5 0c-2.3 1.4-3.7 3.7-3.7 6.6V18h6v-6h-3.2c.1-1.6.9-2.8 2.4-3.7L16.7 6z"/></svg>
+                <div class="rv-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg></div>
+                <p class="rv-text" lang="en">Really pleased with the branding and packaging presentation. Everything looks polished and professionally designed.</p>
+                <div class="rv-foot">
+                    <div class="rv-avatar" style="background:#3f6fb0" aria-hidden="true">J</div>
+                    <div><div class="rv-name">Jack Clarke</div><div class="rv-country">যুক্তরাজ্য</div></div>
+                    <span class="rv-src">Telegram</span>
+                </div>
+            </article>
+            <article class="rv-card rv-wa">
+                <svg class="rv-q" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.4 3.5 9.7 3.5 12.6V18h6v-6H6.3c.1-1.6.9-2.8 2.4-3.7L7.2 6zm9.5 0c-2.3 1.4-3.7 3.7-3.7 6.6V18h6v-6h-3.2c.1-1.6.9-2.8 2.4-3.7L16.7 6z"/></svg>
+                <div class="rv-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg></div>
+                <p class="rv-text" lang="en">Fantastic Photoshop editing! The images look natural and professionally enhanced. Great attention to even the smallest details.</p>
+                <div class="rv-foot">
+                    <div class="rv-avatar" style="background:#2f8c6a" aria-hidden="true">E</div>
+                    <div><div class="rv-name">Ella Macdonald</div><div class="rv-country">যুক্তরাষ্ট্র</div></div>
+                    <span class="rv-src">WhatsApp</span>
+                </div>
+            </article>
+            <article class="rv-card rv-ms">
+                <svg class="rv-q" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.4 3.5 9.7 3.5 12.6V18h6v-6H6.3c.1-1.6.9-2.8 2.4-3.7L7.2 6zm9.5 0c-2.3 1.4-3.7 3.7-3.7 6.6V18h6v-6h-3.2c.1-1.6.9-2.8 2.4-3.7L16.7 6z"/></svg>
+                <div class="rv-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg></div>
+                <p class="rv-text" lang="en">Really impressed with the label design. Everything looks clean, modern, and perfectly balanced. Excellent design quality!</p>
+                <div class="rv-foot">
+                    <div class="rv-avatar" style="background:#7a4fb5" aria-hidden="true">O</div>
+                    <div><div class="rv-name">Olivia Young</div><div class="rv-country">কানাডা</div></div>
+                    <span class="rv-src">Messenger</span>
+                </div>
+            </article>
+            <article class="rv-card rv-ms">
+                <svg class="rv-q" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.4 3.5 9.7 3.5 12.6V18h6v-6H6.3c.1-1.6.9-2.8 2.4-3.7L7.2 6zm9.5 0c-2.3 1.4-3.7 3.7-3.7 6.6V18h6v-6h-3.2c.1-1.6.9-2.8 2.4-3.7L16.7 6z"/></svg>
+                <div class="rv-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg></div>
+                <p class="rv-text" lang="en">Absolutely beautiful packaging design! The creativity, color combination, and attention to detail were impressive. The final design looks very professional.</p>
+                <div class="rv-foot">
+                    <div class="rv-avatar" style="background:#c0562f" aria-hidden="true">S</div>
+                    <div><div class="rv-name">Sophia Smith</div><div class="rv-country">কানাডা</div></div>
+                    <span class="rv-src">Messenger</span>
                 </div>
             </article>
         </div>
@@ -1740,17 +1835,33 @@
     <script>
         (function () {
             var more = 'আরও দেখুন', less = 'কম দেখুন';
+            var items = [];
             document.querySelectorAll('.rv-text').forEach(function (p) {
-                p.classList.add('rv-clamp');
-                if (p.scrollHeight <= p.clientHeight + 1) { p.classList.remove('rv-clamp'); return; }
                 var b = document.createElement('button'); b.type = 'button'; b.className = 'rv-toggle'; b.textContent = more;
                 b.setAttribute('aria-expanded', 'false');
+                var it = { p: p, b: b, ph: null, open: false };
+                var ph = document.createElement('div'); ph.className = 'rv-ph'; ph.setAttribute('aria-hidden', 'true');
                 b.addEventListener('click', function () {
                     var open = p.classList.toggle('rv-clamp') === false;
+                    it.open = open;
                     b.textContent = open ? less : more; b.setAttribute('aria-expanded', open);
                 });
                 p.insertAdjacentElement('afterend', b);
+                b.insertAdjacentElement('afterend', ph);
+                it.ph = ph; items.push(it);
             });
+            function check() {
+                items.forEach(function (it) {
+                    if (it.open) return; /* expanded: leave */
+                    it.p.classList.add('rv-clamp');
+                    var needs = it.p.scrollHeight > it.p.clientHeight + 1;
+                    it.b.hidden = !needs; it.ph.hidden = needs;
+                });
+            }
+            check();
+            window.addEventListener('load', check);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
+            var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(check, 150); });
         })();
     </script>
 </body>
