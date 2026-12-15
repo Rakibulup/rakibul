@@ -1078,6 +1078,98 @@
         @media (max-width: 768px) {
             footer .alpona-foot { height: 68px; margin-top: 4px; }
         }
+    
+        /* UPDATE 8: compact stats strip, card details, floating WhatsApp */
+        .stats { padding: 28px 5% 8px; }
+        .stats-grid { max-width: 900px; gap: 0; grid-template-columns: repeat(4, 1fr); background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+        .stat-card { background: none; border: 0; border-left: 1px solid var(--border); border-radius: 0; padding: 14px 8px; }
+        .stat-card:first-child { border-left: 0; }
+        .stat-card:hover { transform: none; background: rgba(147, 245, 133, 0.05); }
+        .stat-ico { width: 30px; height: 30px; margin: 0 auto 6px; border-radius: 9px; }
+        .stat-ico svg { width: 16px; height: 16px; }
+        .stat-num { font-size: 1.45rem; }
+        .stat-label { font-size: 0.78rem; margin-top: 2px; }
+        @media (max-width: 768px) {
+            .stats { padding: 22px 4% 4px; }
+            .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 0; border-radius: 12px; }
+            .stat-card { padding: 11px 2px; }
+            .stat-ico { width: 26px; height: 26px; margin-bottom: 4px; }
+            .stat-ico svg { width: 14px; height: 14px; }
+            .stat-num { font-size: 1.15rem; }
+            .stat-label { font-size: 0.62rem; line-height: 1.25; padding: 0 2px; }
+        }
+
+        .svc-list { list-style: none; margin: 14px auto 0; padding: 0; display: inline-block; text-align: left; }
+        .svc-list li { position: relative; padding-left: 22px; margin: 5px 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; }
+        .svc-list li::before { content: ""; position: absolute; left: 0; top: 5px; width: 14px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393f585' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat; }
+        .svc-link {
+            display: inline-flex; margin-top: 16px; padding: 7px 18px; font-size: 0.85rem; font-weight: 600;
+            color: var(--accent); border: 1px solid rgba(147, 245, 133, 0.35); border-radius: 999px;
+            text-decoration: none; transition: all 0.25s ease;
+        }
+        .svc-link:hover { background: var(--accent); color: #0b0f19; }
+        .service-card { display: flex; flex-direction: column; align-items: center; }
+        .work-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+        .work-chips span { font-size: 0.72rem; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: #cbd5e1; }
+        @media (max-width: 768px) { .service-card { padding: 22px 18px; } }
+
+        .wa-fab {
+            position: fixed; right: 15px; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); z-index: 980;
+            width: 52px; height: 52px; border-radius: 50%; display: none; align-items: center; justify-content: center;
+            background: var(--accent); color: #0b0f19; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+            animation: waPulse 2.6s ease-out infinite; transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .wa-fab.hide { opacity: 0; pointer-events: none; transform: scale(0.8); }
+        @keyframes waPulse { 0% { box-shadow: 0 6px 18px rgba(0,0,0,.45), 0 0 0 0 rgba(147,245,133,.45); } 70%,100% { box-shadow: 0 6px 18px rgba(0,0,0,.45), 0 0 0 16px rgba(147,245,133,0); } }
+        @media (max-width: 1024px) { .wa-fab { display: flex; } }
+    
+        /* UPDATE 9: Client reviews */
+        .reviews-summary { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin: -20px auto 28px; }
+        .rv-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: var(--badge-bg); border: 1px solid rgba(147,245,133,.3); color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+        .rv-stars { display: inline-flex; gap: 2px; color: var(--accent); }
+        .rv-all { color: var(--text-muted); font-size: 0.88rem; text-decoration: underline; text-underline-offset: 3px; }
+        .rv-all:hover { color: var(--accent); }
+        .reviews-track { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .rv-card { position: relative; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 14px; padding: 24px 22px 20px; display: flex; flex-direction: column; transition: transform .3s, border-color .3s; }
+        .rv-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+        .rv-q { position: absolute; top: 18px; right: 18px; color: rgba(147,245,133,.18); }
+        .rv-card .rv-stars svg { width: 15px; height: 15px; }
+        .rv-text { margin: 14px 0 20px; font-size: 1.02rem; line-height: 1.7; color: var(--text-main); flex: 1; }
+        .rv-foot { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+        .rv-avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; flex-shrink: 0; }
+        .rv-name { font-weight: 600; font-size: 0.95rem; color: var(--text-main); line-height: 1.3; }
+        .rv-country { font-size: 0.8rem; color: var(--text-muted); }
+        .rv-src { margin-left: auto; font-size: 0.7rem; font-weight: 600; color: var(--accent); background: var(--badge-bg); padding: 3px 10px; border-radius: 999px; }
+        @media (max-width: 768px) {
+            .reviews-summary { margin-top: -26px; margin-bottom: 20px; }
+            .reviews-track { display: flex; overflow-x: auto; gap: 12px; scroll-snap-type: x mandatory; padding: 4px 6% 10px; margin: 0 -6%; max-width: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+            .reviews-track::-webkit-scrollbar { display: none; }
+            .rv-card { flex: 0 0 82%; scroll-snap-align: center; padding: 20px 18px 16px; }
+            .rv-text { font-size: 0.98rem; }
+        }
+    
+        /* UPDATE 10: review cards gradient, link below cards */
+        .reviews-summary { margin-bottom: 26px; }
+        .rv-more { text-align: center; margin-top: 26px; }
+        .rv-card { overflow: hidden; }
+        .rv-card::after { content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%; top: -70px; left: -60px; pointer-events: none; opacity: 0.55; }
+        .rv-card > * { position: relative; z-index: 1; }
+        .rv-card .rv-q { position: absolute; }
+        .rv-fiverr { background: linear-gradient(145deg, #123524 0%, #11202f 55%, #0f1a2b 100%); border-color: rgba(29, 191, 115, 0.35); }
+        .rv-fiverr::after { background: radial-gradient(circle, rgba(29, 191, 115, 0.28), transparent 70%); }
+        .rv-local { background: linear-gradient(145deg, #3a2a12 0%, #1d1a2e 55%, #0f1a2b 100%); border-color: rgba(245, 190, 90, 0.35); }
+        .rv-local::after { background: radial-gradient(circle, rgba(245, 190, 90, 0.26), transparent 70%); }
+    
+        /* UPDATE 11: direct client review card */
+        .rv-local { grid-column: 1 / -1; justify-self: center; width: min(100%, 760px); }
+        .rv-avatar.rv-av-sm { font-size: 0.8rem; letter-spacing: 0.5px; }
+        @media (max-width: 768px) { .rv-local { width: auto; } }
+    
+        /* UPDATE 12: collapsible long reviews */
+        .rv-text { margin: 14px 0 14px; }
+        .rv-text.rv-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .rv-toggle { align-self: flex-start; margin: -4px 0 14px; padding: 0; background: none; border: 0; cursor: pointer; font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .rv-toggle:hover { opacity: 0.8; }
     </style>
 </head>
 <body>
@@ -1134,7 +1226,7 @@
             <div class="stat-card">
                 <div class="stat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></div>
                 <div class="stat-num" data-count="65">65+</div>
-                <div class="stat-label">Local Client Projects</div>
+                <div class="stat-label">Local Projects</div>
             </div>
             <div class="stat-card">
                 <div class="stat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></div>
@@ -1144,7 +1236,7 @@
             <div class="stat-card">
                 <div class="stat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
                 <div class="stat-num" data-count="9">9+</div>
-                <div class="stat-label">Years of Experience</div>
+                <div class="stat-label">Years Experience</div>
             </div>
             <div class="stat-card">
                 <div class="stat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
@@ -1167,6 +1259,8 @@
                 </div>
                 <h3>Product Packaging Design</h3>
                 <p>Custom boxes, pouches, food packets, cosmetic containers, and precise dieline layouts ready for manufacturing.</p>
+                <ul class="svc-list"><li>Custom dielines</li><li>Print-ready files</li><li>3D mockup preview</li></ul>
+                <a class="svc-link" href="https://wa.me/8801903771094?text=Hi%20Rakibul%2C%20I%27m%20interested%20in%20your%20Product%20Packaging%20Design%20service." target="_blank" rel="noopener">Get a Quote</a>
             </div>
 
             <div class="service-card">
@@ -1175,6 +1269,8 @@
                 </div>
                 <h3>Label & Sticker Design</h3>
                 <p>Premium bottle, jar, and container labels with nutrition facts, regulatory details, and barcode integration.</p>
+                <ul class="svc-list"><li>Nutrition facts & barcode layout</li><li>Die-cut sticker files</li><li>Print-ready vector</li></ul>
+                <a class="svc-link" href="https://wa.me/8801903771094?text=Hi%20Rakibul%2C%20I%27m%20interested%20in%20your%20Label%20%26%20Sticker%20Design%20service." target="_blank" rel="noopener">Get a Quote</a>
             </div>
 
             <div class="service-card">
@@ -1183,6 +1279,8 @@
                 </div>
                 <h3>Business Cards & Stationery</h3>
                 <p>Luxury minimalist business cards, letterheads, invoices, and complete corporate stationery kits.</p>
+                <ul class="svc-list"><li>Front & back card design</li><li>Letterhead & invoice</li><li>Print-ready PDF</li></ul>
+                <a class="svc-link" href="https://wa.me/8801903771094?text=Hi%20Rakibul%2C%20I%27m%20interested%20in%20your%20Business%20Cards%20%26%20Stationery%20service." target="_blank" rel="noopener">Get a Quote</a>
             </div>
 
             <div class="service-card">
@@ -1191,6 +1289,8 @@
                 </div>
                 <h3>Fashion & Apparel Catalogs</h3>
                 <p>High-end lookbooks, multi-page product catalogs, pattern presentations, and layered Photoshop mockups.</p>
+                <ul class="svc-list"><li>Multi-page layout</li><li>Layered PSD files</li><li>Print & digital PDF</li></ul>
+                <a class="svc-link" href="https://wa.me/8801903771094?text=Hi%20Rakibul%2C%20I%27m%20interested%20in%20your%20Fashion%20%26%20Apparel%20Catalogs%20service." target="_blank" rel="noopener">Get a Quote</a>
             </div>
 
             <div class="service-card">
@@ -1199,6 +1299,8 @@
                 </div>
                 <h3>Logo & Brand Identity</h3>
                 <p>Memorable logo marks, custom color palettes, typography systems, and comprehensive brand style guides.</p>
+                <ul class="svc-list"><li>Logo with variations</li><li>Color palette & fonts</li><li>Brand style guide</li></ul>
+                <a class="svc-link" href="https://wa.me/8801903771094?text=Hi%20Rakibul%2C%20I%27m%20interested%20in%20your%20Logo%20%26%20Brand%20Identity%20service." target="_blank" rel="noopener">Get a Quote</a>
             </div>
 
             <div class="service-card">
@@ -1207,6 +1309,8 @@
                 </div>
                 <h3>Social Media & Marketing Assets</h3>
                 <p>High-converting social media creatives, promotional posters, digital banners, flyers, and sales collateral.</p>
+                <ul class="svc-list"><li>Posts, banners & posters</li><li>Platform-ready sizes</li><li>Editable source files</li></ul>
+                <a class="svc-link" href="https://wa.me/8801903771094?text=Hi%20Rakibul%2C%20I%27m%20interested%20in%20your%20Social%20Media%20%26%20Marketing%20Assets%20service." target="_blank" rel="noopener">Get a Quote</a>
             </div>
         </div>
     </section>
@@ -1228,6 +1332,7 @@
                     <span class="project-tag">Packaging Design</span>
                     <h3>Luxury Product Box Design</h3>
                     <p>Gold foil accents and custom dielines for premium cosmetic product packaging.</p>
+                    <div class="work-chips"><span>Custom dieline</span><span>Foil-ready artwork</span></div>
                 </div>
             </div>
 
@@ -1240,6 +1345,7 @@
                     <span class="project-tag">Label Design</span>
                     <h3>Organic Juice & Bottle Label</h3>
                     <p>Waterproof sticker label with nutrition facts, barcode, and print-ready vector files.</p>
+                    <div class="work-chips"><span>Nutrition facts</span><span>Barcode</span><span>Vector files</span></div>
                 </div>
             </div>
 
@@ -1252,6 +1358,7 @@
                     <span class="project-tag">Business Card</span>
                     <h3>Minimalist Executive Card</h3>
                     <p>Modern visiting card layout featuring matte finish and Spot UV tactile effects.</p>
+                    <div class="work-chips"><span>Matte finish</span><span>Spot UV</span></div>
                 </div>
             </div>
 
@@ -1264,6 +1371,7 @@
                     <span class="project-tag">Apparel & Catalog</span>
                     <h3>Fashion Lookbook Layout</h3>
                     <p>Multipage booklet design with separable Photoshop layers and pattern details.</p>
+                    <div class="work-chips"><span>Multipage booklet</span><span>Layered PSD</span></div>
                 </div>
             </div>
 
@@ -1276,6 +1384,7 @@
                     <span class="project-tag">Food Packaging</span>
                     <h3>Stand-Up Food Pouch</h3>
                     <p>Eye-catching visual artwork on matte plastic pouches for dry fruits and spices.</p>
+                    <div class="work-chips"><span>Matte pouch artwork</span><span>Dry fruits & spices</span></div>
                 </div>
             </div>
 
@@ -1288,10 +1397,65 @@
                     <span class="project-tag">Brand Identity</span>
                     <h3>Complete Brand Stationery Set</h3>
                     <p>Shopping bags, stickers, tags, receipts, and corporate presentation assets.</p>
+                    <div class="work-chips"><span>Bags, stickers, tags</span><span>Receipts & presentation</span></div>
                 </div>
             </div>
 
         </div>
+    </section>
+
+    <!-- Client Reviews -->
+    <section class="section" id="reviews" style="background:#0e1424;" aria-label="Client reviews">
+        <div class="section-header">
+            <h2>Client Feedback</h2>
+            <p>Reviews from my Fiverr and direct clients</p>
+        </div>
+        <div class="reviews-summary">
+            <span class="rv-badge"><span class="rv-stars"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg></span>5.0 on Fiverr</span>
+        </div>
+        <div class="reviews-track">
+            <article class="rv-card rv-fiverr">
+                <svg class="rv-q" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.4 3.5 9.7 3.5 12.6V18h6v-6H6.3c.1-1.6.9-2.8 2.4-3.7L7.2 6zm9.5 0c-2.3 1.4-3.7 3.7-3.7 6.6V18h6v-6h-3.2c.1-1.6.9-2.8 2.4-3.7L16.7 6z"/></svg>
+                <div class="rv-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg></div>
+                <p class="rv-text" lang="en">Helped us out at last minute to a high standard</p>
+                <div class="rv-foot">
+                    <div class="rv-avatar" style="background:#a3417a" aria-hidden="true">S</div>
+                    <div><div class="rv-name">shaunpfc</div><div class="rv-country">United Kingdom</div></div>
+                    <span class="rv-src">Fiverr</span>
+                </div>
+            </article>
+            <article class="rv-card rv-fiverr">
+                <svg class="rv-q" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.4 3.5 9.7 3.5 12.6V18h6v-6H6.3c.1-1.6.9-2.8 2.4-3.7L7.2 6zm9.5 0c-2.3 1.4-3.7 3.7-3.7 6.6V18h6v-6h-3.2c.1-1.6.9-2.8 2.4-3.7L16.7 6z"/></svg>
+                <div class="rv-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg></div>
+                <p class="rv-text" lang="en">10/10 would work again</p>
+                <div class="rv-foot">
+                    <div class="rv-avatar" style="background:#2f7a8c" aria-hidden="true">K</div>
+                    <div><div class="rv-name">kumilu</div><div class="rv-country">India</div></div>
+                    <span class="rv-src">Fiverr</span>
+                </div>
+            </article>
+            <article class="rv-card rv-fiverr">
+                <svg class="rv-q" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.4 3.5 9.7 3.5 12.6V18h6v-6H6.3c.1-1.6.9-2.8 2.4-3.7L7.2 6zm9.5 0c-2.3 1.4-3.7 3.7-3.7 6.6V18h6v-6h-3.2c.1-1.6.9-2.8 2.4-3.7L16.7 6z"/></svg>
+                <div class="rv-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg></div>
+                <p class="rv-text" lang="en">Beautiful work! Very easy to communicate with. Very happy!</p>
+                <div class="rv-foot">
+                    <div class="rv-avatar" style="background:#7a8c2f" aria-hidden="true">M</div>
+                    <div><div class="rv-name">mashvodka</div><div class="rv-country">United States</div></div>
+                    <span class="rv-src">Fiverr</span>
+                </div>
+            </article>
+            <article class="rv-card rv-local">
+                <svg class="rv-q" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.4 3.5 9.7 3.5 12.6V18h6v-6H6.3c.1-1.6.9-2.8 2.4-3.7L7.2 6zm9.5 0c-2.3 1.4-3.7 3.7-3.7 6.6V18h6v-6h-3.2c.1-1.6.9-2.8 2.4-3.7L16.7 6z"/></svg>
+                <div class="rv-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.5l-5.88 3.1 1.12-6.55L2.5 9.42l6.58-.96L12 2.5z"/></svg></div>
+                <p class="rv-text" lang="bn">আপনি আমার যে ছবিগুলোর কাজ করে দিয়েছিলেন ছবি এডিটিং এর সেগুলো খুবই সুন্দর হয়েছে বিশেষ করে আপনি যে ব্যাকগ্রাউন্ড গুলো পরিবর্তন করেছেন এবং কালার কারেকশন এর কাজ খুবই সুন্দর হয়েছিল। ওয়েডিং ফটোগ্রাফি ছবিগুলো খুব সুন্দর অ্যালবাম করে ডিজাইন করে দিয়েছেন অসংখ্য ধন্যবাদ আপনাকে এবং আমার পরবর্তী বড় একটা কাজ আছে সেটার জন্য আমি আপনাকে জানাবো।</p>
+                <div class="rv-foot">
+                    <div class="rv-avatar rv-av-sm" style="background:#b8862e" aria-hidden="true">MJ</div>
+                    <div><div class="rv-name">Marzia Jahan</div><div class="rv-country">Bangladesh</div></div>
+                    <span class="rv-src">Telegram</span>
+                </div>
+            </article>
+        </div>
+        <div class="rv-more"><a class="rv-all" href="https://www.fiverr.com/rh54025" target="_blank" rel="noopener">See all reviews on Fiverr</a></div>
     </section>
 
     <!-- Work Process -->
@@ -1394,6 +1558,8 @@
         <p>© 2026 Rakibul (@rh54025) | All Rights Reserved</p>
         <div class="alpona-foot" aria-hidden="true"></div>
     </footer>
+
+    <a href="https://wa.me/8801903771094?text=Hi%20Rakibul%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." class="wa-fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></a>
 
     <!-- Scroll to Top Button -->
     <button id="scrollToTopBtn" title="Scroll to top" aria-label="Scroll to top"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
@@ -1562,6 +1728,29 @@
                 en.forEach(function (x) { if (x.isIntersecting) { run(x.target); io.unobserve(x.target); } });
             }, { threshold: 0.6 });
             els.forEach(function (el) { io.observe(el); });
+        })();
+    </script>
+    <script>
+        (function () {
+            var f = document.querySelector('.wa-fab'), c = document.getElementById('contact');
+            if (!f || !c || !('IntersectionObserver' in window)) return;
+            new IntersectionObserver(function (e) { f.classList.toggle('hide', e[0].isIntersecting); }, { threshold: 0.15 }).observe(c);
+        })();
+    </script>
+    <script>
+        (function () {
+            var more = 'See more', less = 'See less';
+            document.querySelectorAll('.rv-text').forEach(function (p) {
+                p.classList.add('rv-clamp');
+                if (p.scrollHeight <= p.clientHeight + 1) { p.classList.remove('rv-clamp'); return; }
+                var b = document.createElement('button'); b.type = 'button'; b.className = 'rv-toggle'; b.textContent = more;
+                b.setAttribute('aria-expanded', 'false');
+                b.addEventListener('click', function () {
+                    var open = p.classList.toggle('rv-clamp') === false;
+                    b.textContent = open ? less : more; b.setAttribute('aria-expanded', open);
+                });
+                p.insertAdjacentElement('afterend', b);
+            });
         })();
     </script>
 </body>
