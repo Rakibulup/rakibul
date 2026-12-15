@@ -16,3 +16,9 @@ All images (logo, service icons, work samples) live in this same folder.
 2. Cloudflare dashboard: Workers & Pages, Create, Pages, Connect to Git, choose the repository.
 3. Framework preset: None. Build command: `exit 0`. Build output directory: `.` (a single dot = the repository root folder where `index.html` is). If `.` is rejected, try `/`.
 4. Save and Deploy.
+
+## Clean URLs
+
+Menu links use paths like `/services` and `/bn-services` instead of `#services`.
+`_redirects` serves the same page for these paths, and the script scrolls to the section.
+Keep `_redirects` in the root folder when deploying.

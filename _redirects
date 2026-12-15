@@ -1,0 +1,13 @@
+# Clean section URLs (served by the same page; JS scrolls to the section)
+/services      /index.html  200
+/portfolio     /index.html  200
+/reviews       /index.html  200
+/process       /index.html  200
+/skills        /index.html  200
+/contact       /index.html  200
+/bn-services   /bn.html     200
+/bn-portfolio  /bn.html     200
+/bn-reviews    /bn.html     200
+/bn-process    /bn.html     200
+/bn-skills     /bn.html     200
+/bn-contact    /bn.html     200
