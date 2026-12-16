@@ -1242,6 +1242,119 @@
             .rv-direct-label { flex-basis: 100%; text-align: center; }
             .rv-pill { padding: 4px 10px; font-size: 0.76rem; gap: 6px; }
         }
+
+        /* =========================================
+           UPDATE 6: DESIGN POLISH
+        ========================================= */
+        :root { --gold: #dcb766; --gold-soft: rgba(220, 183, 102, 0.16); }
+
+        /* Typography */
+        .hero h1 { font-size: clamp(2rem, 1.1rem + 3.3vw, 3.1rem); line-height: 1.22; letter-spacing: -0.015em; }
+        .hero h1 span { background: linear-gradient(100deg, #93f585 10%, #c8ffb8 55%, #93f585 95%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+        .section-header h2 { font-size: clamp(1.65rem, 1.2rem + 1.7vw, 2.3rem); letter-spacing: -0.01em; line-height: 1.25; }
+        html[lang="bn"] body { line-height: 1.75; }
+        html[lang="bn"] .hero h1, html[lang="bn"] .section-header h2 { line-height: 1.4; letter-spacing: 0; }
+
+        /* Section header: gold eyebrow label + short accent bar */
+        .section-header { position: relative; padding-bottom: 22px; margin-bottom: 40px; }
+        .section-header[data-eyebrow]::before {
+            content: attr(data-eyebrow); display: block; margin-bottom: 10px;
+            font-size: 0.78rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold);
+        }
+        html[lang="bn"] .section-header[data-eyebrow]::before { letter-spacing: 0.08em; font-size: 0.9rem; }
+        .section-header::after {
+            content: ""; position: absolute; left: 50%; bottom: 0; width: 54px; height: 3px; margin-left: -27px;
+            border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--gold));
+        }
+
+        /* Soft section dividers instead of hard lines */
+        .hero { border-bottom: 0; position: relative; overflow: hidden; isolation: isolate; }
+        .hero > * { position: relative; z-index: 1; }
+        .hero::before {
+            content: ""; position: absolute; z-index: 0; left: 50%; top: -140px; width: 640px; height: 640px; margin-left: -320px;
+            background: radial-gradient(circle, rgba(147, 245, 133, 0.17), rgba(147, 245, 133, 0) 65%);
+            pointer-events: none; animation: heroGlow 9s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlow { from { transform: translate3d(-60px, 0, 0) scale(1); opacity: 0.8; } to { transform: translate3d(60px, 40px, 0) scale(1.12); opacity: 1; } }
+        .section { position: relative; }
+        .section::before {
+            content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(147, 245, 133, 0.28), transparent); pointer-events: none;
+        }
+
+        /* Floral border fades into the background */
+        .alpona-top { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 60%); mask-image: linear-gradient(to bottom, transparent 0%, #000 60%); }
+
+        /* Buttons */
+        .btn, .glow-btn, .svc-link { transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease; }
+        .btn:active, .glow-btn:active, .svc-link:active { transform: scale(0.97); }
+        .btn-primary::after { content: "\2192"; display: inline-block; margin-left: 8px; transition: transform 0.25s ease; }
+        .btn-primary:hover::after { transform: translateX(4px); }
+        .btn-primary:hover { box-shadow: 0 10px 28px -8px rgba(147, 245, 133, 0.55); }
+
+        /* Scroll hint in hero */
+        .scroll-hint {
+            position: absolute !important; left: 50%; bottom: 20px; width: 26px; height: 42px; margin-left: -13px;
+            border: 1.5px solid rgba(148, 163, 184, 0.5); border-radius: 14px; display: block; z-index: 2 !important;
+        }
+        .scroll-hint::after {
+            content: ""; position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px;
+            border-radius: 2px; background: var(--accent); animation: hintDot 1.8s ease-in-out infinite;
+        }
+        @keyframes hintDot { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+        @media (min-width: 769px) { .hero { padding-bottom: 120px; } }
+        @media (max-width: 768px) { .scroll-hint { display: none; } }
+
+        /* Cards */
+        .service-card, .project-card, .rv-card, .process-step, .stat-card {
+            transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .service-card, .process-step {
+            background-image: radial-gradient(280px circle at var(--mx, -50%) var(--my, -50%), rgba(147, 245, 133, 0.09), transparent 70%);
+        }
+        .service-icon img, .service-icon svg { transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+        @media (hover: hover) {
+            .service-card:hover, .project-card:hover, .rv-card:hover, .process-step:hover {
+                transform: translateY(-6px); border-color: rgba(147, 245, 133, 0.55);
+                box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.85), 0 0 34px -12px rgba(147, 245, 133, 0.35);
+            }
+            .service-card:hover .service-icon img, .service-card:hover .service-icon svg { transform: translateY(-4px) scale(1.06); }
+        }
+        .project-img-wrapper { position: relative; }
+        .project-img-wrapper::after {
+            content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.35s ease;
+            background: linear-gradient(to top, rgba(11, 15, 25, 0.55), rgba(11, 15, 25, 0) 55%);
+        }
+        .project-card:hover .project-img-wrapper::after { opacity: 1; }
+        .project-img-wrapper img { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+        /* Gold touches */
+        .rv-stars { color: var(--gold); }
+        .rv-q { color: var(--gold-soft); }
+
+        /* Header: compact on scroll + reading progress */
+        nav { transition: padding 0.3s ease, background 0.3s ease, box-shadow 0.3s ease; }
+        nav.scrolled { padding-top: 8px; padding-bottom: 8px; box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.7); }
+        nav .logo-container img { transition: transform 0.3s ease; transform-origin: left center; }
+        nav.scrolled .logo-container img { transform: scale(0.88); }
+        #readProg {
+            position: fixed; top: 0; left: 0; height: 2.5px; width: 100%; z-index: 1000; pointer-events: none;
+            background: linear-gradient(90deg, var(--accent), var(--gold)); transform: scaleX(0); transform-origin: left center;
+        }
+        .side-menu-links li a.active { background: rgba(147, 245, 133, 0.1); border-color: rgba(147, 245, 133, 0.35); color: var(--accent); }
+
+        /* Scroll reveal (only when JS has marked the page) */
+        .js-reveal .rv-pending { opacity: 0; }
+        .js-reveal .rv-in { animation: rvFade 1s ease-out backwards; animation-delay: var(--d, 0s); }
+        @keyframes rvFade { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Keyboard focus */
+        a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero::before, .scroll-hint::after { animation: none !important; }
+            .js-reveal .rv-pending { opacity: 1; }
+        }
     </style>
 </head>
 <body>
@@ -1284,6 +1397,7 @@
 
     <!-- Hero Section -->
     <section class="hero">
+        <a class="scroll-hint" href="/bn-services" aria-label="নিচে স্ক্রল করুন"></a>
         <div class="hero-badge">প্রিমিয়াম প্রিন্ট ও ব্র্যান্ডিং সলিউশন</div>
         <h1>আপনার পণ্যের বিক্রি বাড়াতে আকর্ষণীয় <span>প্যাকেজিং ও গ্রাফিক্স ডিজাইন</span></h1>
         <p>প্যাকেজিং বক্স, প্রোডাক্ট লেবেল, বিজনেস কার্ড, পোশাকের ক্যাটালগ ও ব্র্যান্ড আইডেন্টিটির প্রফেশনাল এবং প্রিন্ট-রেডি ডিজাইন সার্ভিস।</p>
@@ -1322,7 +1436,7 @@
 
     <!-- Specialized Services -->
     <section class="section" id="services">
-        <div class="section-header">
+        <div class="section-header" data-eyebrow="সার্ভিস">
             <h2>আমার বিশেষ সার্ভিসসমূহ</h2>
             <p>আপনার পণ্যের গ্রহণযোগ্যতা বাড়াতে আন্তর্জাতিক মানের আকর্ষণীয় ডিজাইন সমাধান</p>
         </div>
@@ -1391,7 +1505,7 @@
 
     <!-- Portfolio / Works Section -->
     <section class="section" id="portfolio" style="background:#0e1424;">
-        <div class="section-header">
+        <div class="section-header" data-eyebrow="কাজের নমুনা">
             <h2>সাম্প্রতিক কাজের নমুনা</h2>
             <p>বাস্তব পণ্যের জন্য তৈরি করা কিছু প্যাকেজিং ও গ্রাফিক্স ডিজাইন মকআপ</p>
         </div>
@@ -1480,7 +1594,7 @@
 
     <!-- Client Reviews -->
     <section class="section" id="reviews" style="background:#0e1424;" aria-label="ক্লায়েন্টদের রিভিউ">
-        <div class="section-header">
+        <div class="section-header" data-eyebrow="রিভিউ">
             <h2>ক্লায়েন্টদের মতামত</h2>
             <p>আমার Fiverr ও সরাসরি ক্লায়েন্টদের রিভিউ</p>
         </div>
@@ -1580,7 +1694,7 @@
 
     <!-- Work Process -->
     <section class="section" id="process">
-        <div class="section-header">
+        <div class="section-header" data-eyebrow="কাজের ধাপ">
             <h2>কাজের ধাপ ও ডেলিভারি</h2>
             <p>একটি আইডিয়া থেকে যেভাবে চূড়ান্ত প্রিন্ট-রেডি ফাইল তৈরি হয়</p>
         </div>
@@ -1610,7 +1724,7 @@
 
     <!-- Tools & Skills -->
     <section class="section" id="skills" style="background: #0e1424;">
-        <div class="section-header">
+        <div class="section-header" data-eyebrow="দক্ষতা">
             <h2>সফটওয়্যার ও টেকনিক্যাল দক্ষতা</h2>
             <p>প্রিন্টিং প্রেস এবং ডিজিটাল মিডিয়ার জন্য প্রয়োজনীয় সকল প্রযুক্তিগত দক্ষতা</p>
         </div>
@@ -1903,6 +2017,7 @@
             function setUrl(id) {
                 if (id === current) return;
                 current = id;
+                document.querySelectorAll('.drawer-link').forEach(function (l) { l.classList.toggle('active', !!id && l.getAttribute('href') === pre + id); });
                 var url = id ? pre + id : home;
                 try { history.replaceState(null, '', url); } catch (e) {}
                 if (langBtn) {
@@ -1953,6 +2068,63 @@
                 var heroEl = document.querySelector('.hero');
                 if (heroEl) new IntersectionObserver(function (en) { if (en[0].isIntersecting && window.scrollY < 200) setUrl(''); }, { rootMargin: '-40% 0px -55% 0px' }).observe(heroEl);
             }
+        })();
+    </script>
+
+    <script>
+        /* UPDATE 6: polish scripts (reveal, spotlight, reading progress) */
+        (function () {
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // Reading progress bar
+            var bar = document.createElement('div'); bar.id = 'readProg'; bar.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(bar);
+            var ticking = false;
+            function prog() {
+                var h = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(window.scrollY / h, 1) : 0) + ')';
+                ticking = false;
+            }
+            window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(prog); } }, { passive: true });
+            prog();
+
+            // Cursor spotlight on cards (mouse devices only)
+            if (window.matchMedia('(hover: hover)').matches) {
+                document.addEventListener('mousemove', function (e) {
+                    var c = e.target.closest && e.target.closest('.service-card, .process-step');
+                    if (!c) return;
+                    var r = c.getBoundingClientRect();
+                    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+                });
+            }
+
+            // Staggered reveal on scroll
+            if (reduce || !('IntersectionObserver' in window)) return;
+            var sel = '.section-header, .service-card, .project-card, .process-step, .skill-chip, .reviews-summary, .rv-more';
+            var cards = Array.prototype.slice.call(document.querySelectorAll('.rv-card'));
+            var items = Array.prototype.slice.call(document.querySelectorAll(sel)).concat(cards);
+            document.documentElement.classList.add('js-reveal');
+            items.forEach(function (el) { el.classList.add('rv-pending'); });
+            function show(io, el, delay) {
+                el.style.setProperty('--d', delay + 's');
+                el.classList.remove('rv-pending'); el.classList.add('rv-in');
+                io.unobserve(el);
+            }
+            var io = new IntersectionObserver(function (entries) {
+                var n = 0;
+                entries.forEach(function (en) { if (en.isIntersecting) show(io, en.target, Math.min(n++, 5) * 0.09); });
+            }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+            items.forEach(function (el) { if (cards.indexOf(el) < 0) io.observe(el); });
+            // Review cards: fade each one in as it is swiped into view (mobile) or scrolled to (desktop)
+            var narrow = window.matchMedia('(max-width: 768px)').matches;
+            var ioCards = new IntersectionObserver(function (entries) {
+                var n = 0;
+                entries.forEach(function (en) { if (en.isIntersecting) show(ioCards, en.target, narrow ? 0 : Math.min(n++, 4) * 0.09); });
+            }, { threshold: narrow ? 0.55 : 0.1, rootMargin: '0px 0px -4% 0px' });
+            cards.forEach(function (el) { ioCards.observe(el); });
+            // Safety net: never leave content hidden
+            setTimeout(function () { items.forEach(function (el) { if (cards.indexOf(el) < 0) el.classList.remove('rv-pending'); }); }, 6000);
         })();
     </script>
 </body>
