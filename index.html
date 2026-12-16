@@ -1333,8 +1333,8 @@
         .rv-q { color: var(--gold-soft); }
 
         /* Header: compact on scroll + reading progress */
-        nav { transition: padding 0.3s ease, background 0.3s ease, box-shadow 0.3s ease; }
-        nav.scrolled { padding-top: 8px; padding-bottom: 8px; box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.7); }
+        nav { transition: background 0.3s ease, box-shadow 0.3s ease; }
+        nav.scrolled { box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.7); }
         nav .logo-container img { transition: transform 0.3s ease; transform-origin: left center; }
         nav.scrolled .logo-container img { transform: scale(0.88); }
         #readProg {
@@ -1345,8 +1345,6 @@
 
         /* Scroll reveal (only when JS has marked the page) */
         .js-reveal .rv-pending { opacity: 0; }
-        .js-reveal .rv-in { animation: rvFade 1s ease-out backwards; animation-delay: var(--d, 0s); }
-        @keyframes rvFade { from { opacity: 0; } to { opacity: 1; } }
 
         /* Keyboard focus */
         a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -2013,13 +2011,15 @@
             ids.forEach(function (id) { pathToId[pre + id] = id; });
             var langBtn = document.querySelector('.lang-btn');
             var current = '';
+            var urlTimer;
 
             function setUrl(id) {
                 if (id === current) return;
                 current = id;
                 document.querySelectorAll('.drawer-link').forEach(function (l) { l.classList.toggle('active', !!id && l.getAttribute('href') === pre + id); });
                 var url = id ? pre + id : home;
-                try { history.replaceState(null, '', url); } catch (e) {}
+                clearTimeout(urlTimer);
+                urlTimer = setTimeout(function () { try { history.replaceState(null, '', url); } catch (e) {} }, 300);
                 if (langBtn) {
                     var other = isBn ? (id ? '/' + id : '/') : (id ? '/bn-' + id : '/bn');
                     langBtn.setAttribute('href', other);
@@ -2107,21 +2107,26 @@
             document.documentElement.classList.add('js-reveal');
             items.forEach(function (el) { el.classList.add('rv-pending'); });
             function show(io, el, delay) {
-                el.style.setProperty('--d', delay + 's');
-                el.classList.remove('rv-pending'); el.classList.add('rv-in');
                 io.unobserve(el);
+                el.classList.remove('rv-pending');
+                if (el.animate) {
+                    el.animate(
+                        [{ opacity: 0, transform: 'translate3d(0, 28px, 0)' }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }],
+                        { duration: 1100, delay: delay * 1000, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)', fill: 'backwards' }
+                    );
+                }
             }
             var io = new IntersectionObserver(function (entries) {
                 var n = 0;
                 entries.forEach(function (en) { if (en.isIntersecting) show(io, en.target, Math.min(n++, 5) * 0.09); });
-            }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+            }, { threshold: 0, rootMargin: '0px 0px 8% 0px' });
             items.forEach(function (el) { if (cards.indexOf(el) < 0) io.observe(el); });
             // Review cards: fade each one in as it is swiped into view (mobile) or scrolled to (desktop)
             var narrow = window.matchMedia('(max-width: 768px)').matches;
             var ioCards = new IntersectionObserver(function (entries) {
                 var n = 0;
                 entries.forEach(function (en) { if (en.isIntersecting) show(ioCards, en.target, narrow ? 0 : Math.min(n++, 4) * 0.09); });
-            }, { threshold: narrow ? 0.55 : 0.1, rootMargin: '0px 0px -4% 0px' });
+            }, { threshold: narrow ? 0.4 : 0, rootMargin: narrow ? '0px' : '0px 0px 8% 0px' });
             cards.forEach(function (el) { ioCards.observe(el); });
             // Safety net: never leave content hidden
             setTimeout(function () { items.forEach(function (el) { if (cards.indexOf(el) < 0) el.classList.remove('rv-pending'); }); }, 6000);
